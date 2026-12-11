@@ -458,30 +458,33 @@
     <div class="lg:col-span-4 space-y-6 min-w-0">
 
       <!-- WIDGET 1: Destination Weather (Modern Sky-Blue Hero + 7-Day Swipeable Outlook) -->
-      <div class="card p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center text-xs">
-              <i class="fa-solid fa-cloud-sun"></i>
-            </div>
-            <div>
-              <h2 class="font-bold text-slate-900 text-sm leading-tight">Destination Weather</h2>
-              <span class="sr-only">Weather forecast</span>
-            </div>
+      <div class="card p-5 space-y-3.5 overflow-hidden">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-cloud-sun"></i>
           </div>
+          <div>
+            <h2 class="font-bold text-slate-900 text-sm leading-tight">Destination Weather</h2>
+            <span class="sr-only">Weather forecast</span>
+          </div>
+        </div>
 
-          {% if overview.saved_destinations %}
+        {% if overview.saved_destinations %}
+        <div class="relative">
           <select
             id="dashboard-weather-select"
             aria-label="Select destination for weather forecast"
-            class="max-w-[9.5rem] truncate text-xs font-medium border border-slate-200 rounded-lg px-2 py-1 text-slate-700 bg-white focus:border-brand-500 focus:outline-none"
+            class="w-full appearance-none truncate text-xs font-medium border border-slate-200 rounded-lg pl-3 pr-8 py-1.5 text-slate-700 bg-slate-50/70 hover:border-slate-300 focus:bg-white focus:border-brand-500 focus:outline-none cursor-pointer"
           >
             {% for dest in overview.saved_destinations %}
             <option value="{{ dest.id }}">{{ dest.label }}</option>
             {% endfor %}
           </select>
-          {% endif %}
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+          </div>
         </div>
+        {% endif %}
 
         {% if overview.saved_destinations %}
         <!-- Current Weather Hero Strip -->
